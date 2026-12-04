@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIT-WPU University-wide XR Centre of Excellence — Interactive Proposal & 3D Walkthrough</title>
+  <meta name="description" content="Evidence-backed proposal, ₹90 lakh budget sandbox, DSU Bangalore & Helsinki XR Center benchmarks, and interactive 3D walkthrough for MIT-WPU's University-wide XR Centre of Excellence." />
+
+  <!-- Distinctive Editorial Typography: Newsreader + Instrument Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+
+  <!-- Three.js Import Map for Interactive 3D Floor Plan & Walkthrough -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Sticky Architectural Ledger Bar -->
+  <header class="top-ledger">
+    <div class="top-ledger-inner">
+      <a class="brand-mark" href="#top">
+        <span class="brand-seal">XR</span>
+        <span class="brand-text">
+          <span class="brand-title">MIT-WPU · XR CoE Dossier</span>
+          <span class="brand-sub">v2.0 · Evidence-Audited · Dec 2026</span>
+        </span>
+      </a>
+
+      <nav class="ledger-nav" aria-label="Proposal Sections">
+        <a href="#rationale">01 Rationale</a>
+        <a href="#benchmarks">02 Benchmarks</a>
+        <a href="#spatial-3d">03 3D Walkthrough</a>
+        <a href="#schools">04 Schools</a>
+        <a href="#budget">05 Budget & BOM</a>
+        <a href="#sustainability">06 Sustainability</a>
+        <a href="#rollout">07 Rollout</a>
+        <a href="#decisions">08 Decisions</a>
+      </nav>
+
+      <div class="ledger-controls">
+        <div class="scenario-toggle" role="group" aria-label="Floor Area Scenario">
+          <button class="scenario-btn" data-scenario="300">300 m²</button>
+          <button class="scenario-btn active" data-scenario="400">400 m² ★</button>
+          <button class="scenario-btn" data-scenario="500">500 m²</button>
+        </div>
+        <button id="brief-toggle" class="mode-btn" type="button" title="Toggle 2-Minute Executive Brief view">2-Min Brief</button>
+        <button id="open-audit-btn" class="mode-btn" type="button">Evidence Log</button>
+      </div>
+    </div>
+    <div class="brief-banner">
+      <div class="container">
+        <strong>Executive 2-Minute Brief Mode Active</strong> — Showing key metrics, benchmark summary, 3D floor plan walkthrough, budget overview, and the 5 Dean decisions. Click <strong>Full Dossier</strong> in the top bar for all tables and technical appendices.
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Asymmetric Editorial Masthead -->
+    <section class="masthead">
+      <div class="container">
+        <div class="masthead-grid">
+          <div>
+            <div class="doc-classification">
+              <span>Dr. Vishwanath Karad MIT World Peace University, Pune</span>
+              <span class="sep">/</span>
+              <span>Proposal &amp; Implementation Plan</span>
+            </div>
+
+            <h1>One shared <em>XR &amp; Digital Twin</em> commons for every school at MIT-WPU.</h1>
+
+            <p class="masthead-lead">
+              A university-wide Centre of Excellence in Extended Reality (AR / VR / MR) combining
+              <strong>Dayananda Sagar University’s AI-first Digital Twin &amp; Holobox depth</strong> with
+              <strong>Helsinki XR Center’s open campus commons, multi-device testbed, and startup hub model</strong> —
+              anchored from Day 1 by MIT-WPU’s live Tunnel Engineering VR seed project.
+            </p>
+
+            <div class="meta-ledger">
+              <div class="meta-cell">
+                <span class="meta-label">Submitted To</span>
+                <span class="meta-val">Dr. Siddharth S. Chakrabarti, Dean, SOET</span>
+              </div>
+              <div class="meta-cell">
+                <span class="meta-label">Prepared By</span>
+                <span class="meta-val">Dr. Sanket Salvi, Asst. Prof., CET</span>
+              </div>
+              <div class="meta-cell">
+                <span class="meta-label">Pricing &amp; FX Baseline</span>
+                <span class="meta-val tabular">2 Dec 2026 (RBI FX: ₹92.05/$ · ₹100.22/€)</span>
+              </div>
+              <div class="meta-cell">
+                <span class="meta-label">Evidence Standard</span>
+                <span class="meta-val">
+                  <button class="ev-tag ev-verified" data-evidence="audit-summary">Verified Links</button>
+                  <button class="ev-tag ev-assumption" data-evidence="fx-basis">Tagged Assumptions</button>
+                </span>
+              </div>
+            </div>
+
+            <div class="masthead-actions">
+              <a class="btn-primary" href="#spatial-3d">Launch Interactive 3D Walkthrough ↓</a>
+              <a class="btn-outline" href="#decisions">5 Decisions for Dean</a>
+              <a class="btn-outline" href="docs/PROPOSAL.md" target="_blank" rel="noopener">Full Proposal (.md)</a>
+              <a class="btn-outline" href="XR%20CoE%20Budget%20%E2%80%93%20MIT-WPU.xlsx" download>Excel BOM (.xlsx)</a>
+            </div>
+          </div>
+
+          <!-- Right Architectural Spec Sheet (Live-synced to 300/400/500 m²) -->
+          <aside class="spec-sheet" aria-label="Active Scenario Executive Summary">
+            <div class="spec-sheet-head">
+              <span class="spec-sheet-title">Active Scenario Specification</span>
+              <span id="spec-badge" class="spec-badge">400 m² · Recommended</span>
+            </div>
+            <div class="spec-metrics">
+              <div class="spec-metric">
+                <span class="spec-num crimson tabular">₹90.0 L</span>
+                <span class="spec-desc">Fixed equipment &amp; software capex ceiling (civil/fit-out separate)</span>
+              </div>
+              <div class="spec-metric">
+                <span id="spec-area" class="spec-num tabular">400 m²</span>
+                <span id="spec-dims" class="spec-desc">25 m × 16 m · Exceeds 3,000 sq ft AICTE IDEA Lab floor</span>
+              </div>
+              <div class="spec-metric">
+                <span id="spec-headsets" class="spec-num tabular">31</span>
+                <span class="spec-desc">XR Headsets (Quest 3 arena + Quest 3S teaching + VIVE MR/VR)</span>
+              </div>
+              <div class="spec-metric">
+                <span id="spec-pcs" class="spec-num tabular">5 + 1</span>
+                <span class="spec-desc">RTX 5080 / 5070 Ti dev workstations + dedicated Holobox PC</span>
+              </div>
+              <div class="spec-metric">
+                <span id="spec-phasing" class="spec-num tabular">₹68.4L / ₹17.0L</span>
+                <span class="spec-desc">Phase 1 (M0–6 Core) / Phase 2 (M6–15 Expansion)</span>
+              </div>
+              <div class="spec-metric">
+                <span id="spec-reserve" class="spec-num tabular">₹4.55 L</span>
+                <span class="spec-desc">Contingency reserve (absorbs Holobox 18% GST if extra)</span>
+              </div>
+            </div>
+            <div class="spec-sheet-foot">
+              <span><strong>Mandatory Anchor:</strong> Holobox 86" (₹19L + ₹3L Yr-1)</span>
+              <span class="mono">Software: <strong>₹0</strong></span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: STRATEGIC RATIONALE & POLICY -->
+    <section id="rationale" class="dossier-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-index">01 / Rationale</div>
+          <div class="section-heading-wrap">
+            <h2>Why an experience-centric XR + AI centre, and why now</h2>
+            <p class="section-intro">
+              Traditional physical labs cannot scale one costly machine to sixty students; CAD-only labs stop at a flat screen.
+              An experience-centric XR + AI + IoT digital twin commons bridges classroom theory, scored hands-on competency, and sponsored Pune industry R&amp;D.
+            </p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="stat-ribbon">
+            <div class="stat-cell">
+              <span class="stat-big tabular">83%</span>
+              <span class="stat-caption">
+                of India’s 1.5M annual engineering graduates miss core-discipline roles despite 72% paper employability
+                <button class="ev-tag ev-verified" data-evidence="forbes-skills">Forbes / TeamLease</button>
+              </span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-big tabular">$59.2B</span>
+              <span class="stat-caption">
+                projected global XR market by 2031 (up from $10.64B in 2026; 40.95% CAGR, led by education &amp; enterprise)
+                <button class="ev-tag ev-verified" data-evidence="mordor-xr">Mordor 2026</button>
+              </span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-big tabular">4× / 275%</span>
+              <span class="stat-caption">
+                faster VR skill training vs. classroom, with 275% greater learner confidence &amp; 52% lower cost at scale
+                <button class="ev-tag ev-verified" data-evidence="pwc-vr">PwC Study</button>
+              </span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-big tabular">20–40%</span>
+              <span class="stat-caption">
+                faster technician certification using AR &amp; digital-twin training at GE Aerospace; 99.999% quality at Siemens Amberg
+                <button class="ev-tag ev-verified" data-evidence="ge-siemens">Industry Proof</button>
+              </span>
+            </div>
+          </div>
+
+          <div class="split-editorial deep-only">
+            <div>
+              <h3 style="font-family:var(--font-display);margin-top:0;">Three Lab Paradigms Compared</h3>
+              <div class="table-wrap">
+                <table class="editorial-table">
+                  <thead>
+                    <tr>
+                      <th>Capability</th>
+                      <th>Physical Lab</th>
+                      <th>CAD / Sim Only</th>
+                      <th>MIT-WPU XR + AI CoE</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Design &amp; 1:1 Visualization</strong></td>
+                      <td>Limited</td>
+                      <td>Screen-bound</td>
+                      <td class="col-mitwpu">Strong (1:1 spatial + OpenUSD)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Cohort Throughput at Scale</strong></td>
+                      <td>1 machine : 1 student</td>
+                      <td>High (keyboard/mouse)</td>
+                      <td class="col-mitwpu">1 shared 3D twin : full cohort</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Safety &amp; Repeatable Rehearsal</strong></td>
+                      <td>Wear &amp; hazard risk</td>
+                      <td>No muscle memory</td>
+                      <td class="col-mitwpu">Zero downtime / zero hazard</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Live IoT / AI Coaching Layer</strong></td>
+                      <td>Partial</td>
+                      <td>Limited</td>
+                      <td class="col-mitwpu">Live MQTT/ROS/PLC + AI coach</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Scored Competency &amp; Applied IP</strong></td>
+                      <td>Instructor-dependent</td>
+                      <td>Theoretical</td>
+                      <td class="col-mitwpu">Standardized scoring + Industry PoCs</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h3 style="font-family:var(--font-display);margin-top:0;">National &amp; State Policy Alignment</h3>
+              <div class="layered-stack">
+                <div class="stack-tier">
+                  <span class="stack-num">NEP 2020</span>
+                  <div>
+                    <h4>Multidisciplinary Education &amp; Virtual Labs</h4>
+                    <p>Directly satisfies §11 (cross-school education) &amp; §24.4 (immersive virtual labs) <button class="ev-tag ev-verified" data-evidence="nep-2020">Verified</button></p>
+                  </div>
+                </div>
+                <div class="stack-tier">
+                  <span class="stack-num">MH AVGC</span>
+                  <div>
+                    <h4>Maharashtra AVGC-XR Policy 2025</h4>
+                    <p>§6.2.3 innovation labs (up to 25% capped ₹5 Cr + ₹50L/yr × 2 yrs) via MAITRI portal <button class="ev-tag ev-verify" data-evidence="mh-avgc">Legal Check</button></p>
+                  </div>
+                </div>
+                <div class="stack-tier">
+                  <span class="stack-num">AICTE</span>
+                  <div>
+                    <h4>IDEA Lab 2026–27 &amp; Technovate Hubs</h4>
+                    <p>₹90L IDEA Lab (up to ₹45L grant; ≥3,000 sq ft — met by 400 m²) &amp; hub-and-spoke CoEs <button class="ev-tag ev-verified" data-evidence="aicte-idea">Verified</button></p>
+                  </div>
+                </div>
+                <div class="stack-tier">
+                  <span class="stack-num">NAAC/NBA</span>
+                  <div>
+                    <h4>Auditable ICT &amp; Lab Excellence</h4>
+                    <p>Booking logs, FDP cohorts, and XR course modules furnish direct NAAC 2.3.2 &amp; NBA evidence <button class="ev-tag ev-verify" data-evidence="naac-nba">To Verify</button></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: BENCHMARKS (DSU + HELSINKI + GLOBAL PEERS) -->
+    <section id="benchmarks" class="dossier-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-index">02 / Benchmarks</div>
+          <div class="section-heading-wrap">
+            <h2>DSU Bangalore’s technical stack meets Helsinki’s operating excellence</h2>
+            <p class="section-intro">
+              MIT-WPU benchmarks directly against two complementary world-class models:
+              <strong>Dayananda Sagar University (DSU), Bangalore</strong> for Indian private-university XR/AI/Digital-Twin &amp; Holobox parity, and
+              <strong>Helsinki XR Center (HXRC)</strong> for university-wide access, showroom testbed operations, and startup incubation.
+            </p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="filter-strip" id="benchmark-filters">
+            <button class="pill-btn active" data-bm-filter="all">All Dimensions (7)</button>
+            <button class="pill-btn" data-bm-filter="dsu">DSU Technical Parity</button>
+            <button class="pill-btn" data-bm-filter="hxrc">Helsinki Operating Edge</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="editorial-table" id="benchmark-table">
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th>DSU Bangalore (AR/VR/XR CoE) <button class="ev-tag ev-verified" data-evidence="dsu-coe">Verified</button></th>
+                  <th>Helsinki XR Center (HXRC) <button class="ev-tag ev-verified" data-evidence="hxrc-about">Verified</button></th>
+                  <th>IIT Madras XTIC &amp; MIT.nano <button class="ev-tag ev-verified" data-evidence="xtic-mitnano">Verified</button></th>
+                  <th>MIT-WPU XR CoE (Proposed)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-group="hxrc">
+                  <td><strong>Institutional Scope</strong></td>
+                  <td>Engineering / CSE + AI Factory</td>
+                  <td>University-wide (Metropolia) + City RDI Hub (2,800 visitors/yr)</td>
+                  <td>Transdisciplinary (XTIC) &amp; Campus-wide Open Access (MIT.nano)</td>
+                  <td class="col-mitwpu">All 15 MIT-WPU Schools + Pune Industry Testbed</td>
+                </tr>
+                <tr data-group="dsu">
+                  <td><strong>Holographic Showcase</strong></td>
+                  <td><strong>Holobox</strong> + Holographic &amp; Transparent LED Walls</td>
+                  <td>Multi-device Open Showroom Testbed</td>
+                  <td>XR Experience Space (IIT-M, Jan 2023)</td>
+                  <td class="col-mitwpu">Holobox 86" Entrance Showcase + Live Telepresence</td>
+                </tr>
+                <tr data-group="dsu">
+                  <td><strong>AI &amp; Digital Twin Stack</strong></td>
+                  <td>Unity, Unreal, <strong>NVIDIA Omniverse</strong>, Siemens NX, CAD-to-XR</td>
+                  <td>Unity, Unreal, AI PoC Services, Sustainability Twins</td>
+                  <td>Custom Haptics &amp; Research Visualization</td>
+                  <td class="col-mitwpu">Unity + Unreal + Blender + NVIDIA Omniverse (₹0) + IoT/ROS/PLC</td>
+                </tr>
+                <tr data-group="dsu">
+                  <td><strong>Cohort Compute Model</strong></td>
+                  <td>Centralized NVIDIA GPU streaming to headsets</td>
+                  <td>Multi-PC studios + Showroom devices</td>
+                  <td>31 RTX Workstations (UMich Vis Studio)</td>
+                  <td class="col-mitwpu">Centralized RTX 5080/5070 Ti Streaming over Wi-Fi 7 + 31 Headsets</td>
+                </tr>
+                <tr data-group="dsu">
+                  <td><strong>Tracking, Haptics &amp; AR</strong></td>
+                  <td>Quest 3, Smart Glasses (Vuzix/Rokid/Meta), OptiTrack, Tobii, Haptics</td>
+                  <td>Multi-vendor HMD testbed + Brokered Mocap</td>
+                  <td>Haptics Lab (IIT-M), Xsens Mocap (IIT-B)</td>
+                  <td class="col-mitwpu">Quest 3/3S, VIVE Focus Vision (Eye), XREAL AR, Rokoko Mocap, bHaptics (Phase 3: OptiTrack/Smart Glasses)</td>
+                </tr>
+                <tr data-group="hxrc">
+                  <td><strong>Access &amp; Governance</strong></td>
+                  <td>School / CoE-managed labs</td>
+                  <td>Brokered studios + Student Assistants + Published Workshop Rates (€120–€590)</td>
+                  <td>Walk-in (UMich) + Training Gate &amp; Rate Card (MIT.nano) + Industry MD (NTU)</td>
+                  <td class="col-mitwpu">Walk-in + Bookable Zones + Training Gate + Quarterly Steering Committee (15 School Champions)</td>
+                </tr>
+                <tr data-group="hxrc dsu">
+                  <td><strong>Curriculum &amp; Startups</strong></td>
+                  <td><strong>Minor in Intelligent XR &amp; Digital Twin Systems (Omniverse)</strong></td>
+                  <td>XR Design Degree + <strong>Free Startup Hub (Founders keep 100% IP)</strong></td>
+                  <td>Open X-Reality Minor (SRMIST) + Seed Grants (UMich)</td>
+                  <td class="col-mitwpu">Minor in Intelligent XR &amp; Digital Twins + Semesterly FDPs + Free Startup Hub (IP Retained)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: INTERACTIVE 3D GENERATED FLOOR PLAN & WALKTHROUGH -->
+    <section id="spatial-3d" class="dossier-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-index">03 / 3D Facility</div>
+          <div class="section-heading-wrap">
+            <h2>Interactive 3D generated floor plan &amp; walkthrough</h2>
+            <p class="section-intro">
+              Explore the proposed MIT-WPU XR CoE spatially before committing a single rupee to civil work. Switch between
+              <strong>300 / 400 / 500 m²</strong> in the top bar, orbit freely, click any zone (A–H) to inspect its exact BOM &amp; cost,
+              or enter <strong>First-Person Walkthrough</strong> to step past the Holobox 86 into every studio.
+            </p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="spatial-studio" id="spatial-studio">
+            <div class="studio-topbar">
+              <div class="studio-tabs" role="tablist">
+                <button class="studio-tab active" data-view="3d-orbit">3D Interactive Model</button>
+                <button class="studio-tab" data-view="3d-walk">First-Person Walk</button>
+                <button class="studio-tab" data-view="2d-cad">2D CAD Plan</button>
+                <button class="studio-tab" data-view="iso-render">Original 3D Render</button>
+              </div>
+              <div class="studio-actions">
+                <button id="btn-autotour" class="studio-chip" type="button">▶ Guided Tour</button>
+                <button id="btn-toggle-walls" class="studio-chip active" type="button">Glass Partitions: ON</button>
+                <button id="btn-toggle-labels" class="studio-chip active" type="button">Zone Labels: ON</button>
+                <button id="btn-fullscreen-3d" class="studio-chip" type="button">⛶ Fullscreen</button>
+              </div>
+            </div>
+
+            <div class="studio-workspace">
+              <div class="studio-viewport">
+                <!-- Live Three.js WebGL Canvas -->
+                <div id="three-canvas-container" aria-label="Interactive 3D XR Centre of Excellence Floor Plan"></div>
+
+                <!-- 2D CAD Blueprint View -->
+                <div id="view-2d-cad" class="view-2d-panel">
+                  <img id="img-2d-cad" src="assets/layouts/layout-400-2d.png" alt="MIT-WPU XR CoE 2D Floor Plan" />
+                  <p class="mono" style="font-size:0.75rem;color:var(--ink-muted);margin:0;">
+                    Click zone buttons on the right panel to inspect BOM equipment for each zone.
+                  </p>
+                </div>
+
+                <!-- Original Isometric Render View -->
+                <div id="view-iso-render" class="view-2d-panel">
+                  <img id="img-iso-render" src="assets/layouts/layout-400-3d.png" alt="MIT-WPU XR CoE 3D Isometric Render" />
+                  <p class="mono" style="font-size:0.75rem;color:var(--ink-muted);margin:0;">
+                    Indicative isometric render from the Dean proposal document.
+                  </p>
+                </div>
+
+                <!-- Bottom Floating Camera Presets & Navigation Hint -->
+                <div class="studio-hud-bottom" id="studio-hud">
+                  <div class="tour-stops" role="group" aria-label="Camera Tour Stops">
+                    <button class="tour-btn active" data-stop="overview">Overview</button>
+                    <button class="tour-btn" data-stop="F">F · Holobox</button>
+                    <button class="tour-btn" data-stop="A">A · Arena</button>
+                    <button class="tour-btn" data-stop="B">B · Dev Studio</button>
+                    <button class="tour-btn" data-stop="C">C · Mocap</button>
+                    <button class="tour-btn" data-stop="D">D · Haptics</button>
+                    <button class="tour-btn" data-stop="E">E · Teaching</button>
+                    <button class="tour-btn" data-stop="G">G/H · IT &amp; Staff</button>
+                  </div>
+                  <div class="controls-hint" id="controls-hint">
+                    Drag: Orbit · Scroll: Zoom · Click Zone: Inspect
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Zone Equipment & Cost Inspector -->
+              <aside class="zone-inspector" aria-label="Selected Zone Inspector">
+                <div class="inspector-zone-head">
+                  <span id="ins-tag" class="inspector-tag" style="background:var(--zone-f);">ZONE F · SHOWCASE</span>
+                  <h3 id="ins-title">Public Showcase + HOLOBOX 86</h3>
+                  <p id="ins-desc" style="font-size:0.8rem;color:var(--studio-muted);margin:0;">
+                    Ground-floor entrance landmark for live 4K hologram lectures, exhibitions, and telepresence.
+                  </p>
+                </div>
+
+                <div class="inspector-stats">
+                  <div class="ins-stat">
+                    <span>Floor Area</span>
+                    <strong id="ins-area" class="tabular">25 m²</strong>
+                  </div>
+                  <div class="ins-stat">
+                    <span>Zone Capex</span>
+                    <strong id="ins-cost" class="tabular">₹25,39,086</strong>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="mono" style="font-size:0.68rem;text-transform:uppercase;color:var(--studio-muted);margin-bottom:0.45rem;">
+                    BOM Equipment in This Zone
+                  </div>
+                  <ul id="ins-bom-list" class="inspector-list"></ul>
+                </div>
+
+                <div id="ins-site-note" style="font-size:0.76rem;color:#E0B25A;background:rgba(224,178,90,0.08);border:1px solid rgba(224,178,90,0.28);padding:0.55rem 0.65rem;">
+                  Site spec: 220V (800W), wired ≥10 Mbps live link, reinforced floor ≥200 kg.
+                </div>
+
+                <div class="zone-quick-grid" id="zone-quick-grid">
+                  <button class="zone-mini-btn" data-zone="A">A · 100m²</button>
+                  <button class="zone-mini-btn" data-zone="B">B · 90m²</button>
+                  <button class="zone-mini-btn" data-zone="C">C · 60m²</button>
+                  <button class="zone-mini-btn" data-zone="D">D · 45m²</button>
+                  <button class="zone-mini-btn" data-zone="E">E · 55m²</button>
+                  <button class="zone-mini-btn active" data-zone="F">F · 25m²</button>
+                  <button class="zone-mini-btn" data-zone="G">G · 15m²</button>
+                  <button class="zone-mini-btn" data-zone="H">H · 10m²</button>
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <!-- Flagship Anchors & 3-Layer Technical Stack -->
+          <div class="split-editorial deep-only" style="margin-top:2rem;">
+            <div class="layered-stack">
+              <div class="stack-tier">
+                <span class="stack-num">ANCHOR 01</span>
+                <div>
+                  <h4>Tunnel Engineering VR Seed Project (Already Built)</h4>
+                  <p>
+                    Developed by Dr. Sanket Salvi with Prof. Sandeep Potnis, Dr. Balaso Jagdale &amp; RA Angad Kadam (started July 2026) for CoETUC.
+                    Launches Day 1 as the Zone A free-roam demo, M.Tech / BRO / NHIDCL teaching module, and MIT-WPU’s reusable Digital Twin blueprint.
+                  </p>
+                </div>
+              </div>
+              <div class="stack-tier">
+                <span class="stack-num">ANCHOR 02</span>
+                <div>
+                  <h4>Holobox 86" Life-Size Hologram Showcase <button class="ev-tag ev-verified" data-evidence="holobox-specs">Specs Verified</button></h4>
+                  <p>
+                    Transparent 86" 4K multitouch display at the entrance for live hologram guest lectures, alumni keynotes, open days, and student-recorded hologram content from Zone C’s white backdrop — validated by DSU Bangalore’s campus deployment.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="layered-stack">
+              <div class="stack-tier">
+                <span class="stack-num">LAYER 03</span>
+                <div>
+                  <h4>Multi-Modal Delivery (Wi-Fi 7 Centralized RTX Streaming)</h4>
+                  <p>Quest 3/3S fleet + VIVE Focus Vision (eye tracking) + XREAL AR + Rokoko mocap + bHaptics + Holobox 86.</p>
+                </div>
+              </div>
+              <div class="stack-tier">
+                <span class="stack-num">LAYER 02</span>
+                <div>
+                  <h4>AI Reasoning &amp; Adaptive Coaching</h4>
+                  <p>Local RTX 5080 / 5070 Ti inference for adaptive scenario coaching, fault diagnostics, and scored competency rubrics.</p>
+                </div>
+              </div>
+              <div class="stack-tier">
+                <span class="stack-num">LAYER 01</span>
+                <div>
+                  <h4>3D Digital Twin + IoT/ROS/PLC Foundation (₹0 Software) <button class="ev-tag ev-verified" data-evidence="software-free">Verified ₹0</button></h4>
+                  <p>Unity Education Grant, Unreal Engine, Blender, <strong>NVIDIA Omniverse + OpenUSD</strong>, and open-source MQTT/ROS 2/OPC-UA telemetry bridges.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: CROSS-SCHOOL USE-CASE EXPLORER -->
+    <section id="schools" class="dossier-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-index">04 / Every School</div>
+          <div class="section-heading-wrap">
+            <h2>Find your school’s immediate XR &amp; Digital Twin ROI</h2>
+            <p class="section-intro">
+              Reconciled across all <strong>15 specialized MIT-WPU schools</strong>. Select any school below to see its concrete courses,
+              mapped facility zones, and verified academic precedents.
+            </p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="school-explorer">
+            <div class="school-list" id="school-list" role="listbox" aria-label="MIT-WPU Schools"></div>
+            <div class="school-detail" id="school-detail"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: CAPITAL BUDGET & INTERACTIVE BOM SANDBOX -->
+    <section id="budget" class="dossier-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-index">05 / Budget &amp; BOM</div>
+          <div class="section-heading-wrap">
+            <h2>₹90 lakh capital ceiling &amp; live Finance stress-test sandbox</h2>
+            <p class="section-intro">
+              Every line item below is synced directly to your Excel BOM (<span class="mono">2 Dec 2026</span> live seller checks &amp; RBI FX conversions).
+              Use the Finance stress-test controls to verify that Holobox GST and import duties stay safely inside the ₹90,00,000 cap.
+            </p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <!-- Live Allocation & Finance Stress-Test Panel -->
+          <div class="stress-panel">
+            <div class="stress-head">
+              <div>
+                <span class="mono" style="font-size:0.7rem;text-transform:uppercase;color:var(--ink-muted);">
+                  Capital Allocation · <strong id="stress-scenario-label">400 m² Scenario</strong>
+                </span>
+                <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:600;">
+                  Committed: <span id="stress-committed" class="tabular">₹85,44,998</span>
+                  <span style="color:var(--ink-muted);font-weight:400;"> / ₹90,00,000 ceiling</span>
+                </div>
+              </div>
+              <div class="mono" style="font-size:0.8rem;">
+                Remaining Reserve: <strong id="stress-reserve" class="tabular" style="color:var(--crimson);">₹4,55,002</strong>
+              </div>
+            </div>
+
+            <div class="allocation-bar" id="allocation-bar"></div>
+            <div class="alloc-legend" id="alloc-legend"></div>
+
+            <div class="stress-controls">
+              <label class="stress-check">
+                <input type="checkbox" id="chk-holobox-gst" />
+                <span>Add 18% GST on Holobox (+₹3,42,000) <button class="ev-tag ev-assumption" data-evidence="holobox-gst">Assumption</button></span>
+              </label>
+              <label class="stress-check">
+                <input type="checkbox" id="chk-usd-duty" />
+                <span>Add 20% Duty/GST buffer on USD imports (+₹89,376)</span>
+              </label>
+              <label class="stress-check">
+                <input type="checkbox" id="chk-smart-glasses" />
+                <span>Add 2× AI Smart Glasses (DSU parity, +₹90,000)</span>
+              </label>
+              <span id="stress-status" class="stress-status ok">WITHIN ₹90.0L CEILING</span>
+            </div>
+          </div>
+
+          <!-- BOM Filters & Search -->
+          <div class="bom-toolbar">
+            <div class="filter-strip" style="margin-bottom:0;" id="bom-phase-filters">
+              <button class="pill-btn active" data-phase="ALL">All Phases</button>
+              <button class="pill-btn" data-phase="P1">Phase 1 (M0–6)</button>
+              <button class="pill-btn" data-phase="P2">Phase 2 (M6–15)</button>
+            </div>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+              <select id="bom-zone-select" class="search-input" style="min-width:170px;">
+                <option value="ALL">All Zones (A–G + Software)</option>
+                <option value="F Showcase">Zone F · Showcase</option>
+                <option value="A Immersive arena">Zone A · Immersive Arena</option>
+                <option value="B Dev studio">Zone B · Dev Studio</option>
+                <option value="C Capture/mocap">Zone C · Capture/Mocap</option>
+                <option value="D Haptics & simulation">Zone D · Haptics &amp; Sim</option>
+                <option value="E Teaching">Zone E · Teaching</option>
+                <option value="G Infra (network/power)">Zone G · Network &amp; Power</option>
+                <option value="Software">Software Stack (₹0)</option>
+              </select>
+              <input id="bom-search" class="search-input" type="search" placeholder="Search equipment, RTX, Quest, Holobox…" />
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="editorial-table">
+              <thead>
+                <tr>
+                  <th>Zone</th>
+                  <th>Equipment &amp; Specification</th>
+                  <th>Phase</th>
+                  <th style="text-align:right;">Qty</th>
+                  <th style="text-align:right;">Unit (INR)</th>
+                  <th style="text-align:right;">Line Total</th>
+                  <th>Price Proof</th>
+                </tr>
+              </thead>
+              <tbody id="bom-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="deep-only" style="margin-top:1.75rem;">
+            <h3 style="font-family:var(--font-display);margin:0 0 0.6rem;">Optional Phase-3 Roadmap (Outside ₹90 Lakh — Grant / Co-Funded)</h3>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Optional Phase-3 Item</th>
+                    <th>Indicative Unit</th>
+                    <th>Basis / Alignment</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody id="optional-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: RECURRING COSTS, COST-RECOVERY SIMULATOR & CO-FUNDING -->
+    <section id="sustainability" class="dossier-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-index">06 / Sustainability</div>
+          <div class="section-heading-wrap">
+            <h2>Recurring ask, Pune cost-recovery simulator &amp; co-funding leads</h2>
+            <p class="section-intro">
+              Modeled on Helsinki XR Center’s partial cost-recovery approach (*Explore → Validate → Build*).
+              Adjust annual workshop, FDP, Holobox hire, and sponsored PoC volumes to model recurring offset alongside external grants.
+            </p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="sim-grid">
+            <div class="slider-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+                <strong style="font-size:0.9rem;">Interactive External Income Assumptions <button class="ev-tag ev-assumption" data-evidence="revenue-assumptions">Illustrative</button></strong>
+                <button id="btn-reset-sim" class="pill-btn" type="button">Reset Defaults</button>
+              </div>
+              <div id="revenue-sliders"></div>
+            </div>
+
+            <div class="sim-summary">
+              <div class="sim-kpi">
+                <div class="sim-kpi-label">Simulated External Income / Yr</div>
+                <div id="sim-total-rev" class="sim-kpi-val tabular">₹19,40,000</div>
+              </div>
+              <div class="sim-kpi">
+                <div class="sim-kpi-label">Baseline Non-Staff Recurring (Yr 2+)</div>
+                <div class="sim-kpi-val tabular" style="color:var(--ink);font-size:1.55rem;">₹9,24,608</div>
+                <div style="font-size:0.75rem;color:var(--ink-muted);margin-top:0.25rem;">
+                  Holobox licence ₹3.00L + 5% AMC ₹4.12L + 10% headset reserve ₹2.12L (HR staff &amp; utilities costed separately)
+                </div>
+              </div>
+              <div style="font-size:0.84rem;color:var(--ink-secondary);">
+                <strong>Net Contribution Toward Staff &amp; Growth:</strong>
+                <div id="sim-net" class="mono tabular" style="font-size:1.15rem;font-weight:700;color:var(--ev-verified);margin-top:0.25rem;">+₹10,15,392 / yr</div>
+                <p style="font-size:0.76rem;color:var(--ink-muted);margin:0.5rem 0 0;">
+                  Staffing for HR to cost: 1 Technical Officer (FT), 1 XR Developer/RA (FT), 4 Student Assistants (PT), 1 Faculty Coordinator (additional charge).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="deep-only" style="margin-top:1.75rem;">
+            <h3 style="font-family:var(--font-display);margin:0 0 0.75rem;">Parallel External Co-Funding &amp; Grant Pipeline</h3>
+            <div class="table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Scheme / Partner</th>
+                    <th>Potential Support</th>
+                    <th>Fit with MIT-WPU 400 m² CoE</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>AICTE IDEA Lab (2026–27)</strong></td>
+                    <td class="tabular">₹90L project (up to ₹45L AICTE grant)</td>
+                    <td>Requires ≥3,000 sq ft (~279 m²) &amp; 24×7 access — met by 400 m² scenario</td>
+                    <td><button class="ev-tag ev-verified" data-evidence="aicte-idea">Verified</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Maharashtra AVGC-XR Policy 2025</strong></td>
+                    <td>Up to 25% capex (cap ₹5 Cr) + ₹50L/yr × 2 yrs for recognized incubators</td>
+                    <td>Applied via MAITRI single-window (LoI → RC) for Pune XR hub</td>
+                    <td><button class="ev-tag ev-verify" data-evidence="mh-avgc">Legal Check</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>MeitY / Meta XR Startup Program &amp; TIDE 2.0</strong></td>
+                    <td>₹7L–₹20L startup/product grants</td>
+                    <td>Directly feeds Helsinki-style MIT-WPU XR Startup Hub teams</td>
+                    <td><button class="ev-tag ev-verified" data-evidence="meity-xr">Verified</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>AICTE Technovate Hubs &amp; IICT Mumbai / iHub Drishti</strong></td>
+                    <td>Spoke partnership, curriculum &amp; R&amp;D collaboration</td>
+                    <td>National AVGC-XR &amp; Industry 4.0 CoE network linkages</td>
+                    <td><button class="ev-tag ev-verified" data-evidence="iict-technovate">Verified</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07: GOVERNANCE, CURRICULUM & 3-STAGE ROLLOUT -->
+    <section id="rollout" class="dossier-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-index">07 / Rollout</div>
+          <div class="section-heading-wrap">
+            <h2>Pilot → Scale → Embed: 15-month rollout, governance &amp; Year-1 KPIs</h2>
+            <p class="section-intro">
+              Staged adoption de-risks capital: Phase 2 (₹17.04 L) releases only after Steering Committee review confirms ≥6 schools booked and the first external workshop delivered.
+            </p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="stage-track">
+            <div class="stage-col">
+              <div class="stage-kicker">Stage 01 · Pilot (Months 0–6)</div>
+              <h3>Core Launch · ₹68.41 L</h3>
+              <p style="font-size:0.84rem;color:var(--ink-secondary);margin:0;">
+                Order Holobox first (6–8 wk lead); fit-out &amp; Wi-Fi 7; <strong>Month 4 Opening</strong> with Holobox hologram keynote + Tunnel VR demo; FDP Cohort 1; online booking live.
+              </p>
+            </div>
+            <div class="stage-col">
+              <div class="stage-kicker">Stage 02 · Scale (Months 6–15)</div>
+              <h3>Multi-School &amp; PoCs · ₹17.04 L</h3>
+              <p style="font-size:0.84rem;color:var(--ink-secondary);margin:0;">
+                Phase-2 gate at M6 (≥6 schools booked); commission Rokoko mocap, VIVE Focus Vision, XREAL AR, haptics &amp; sim bay; launch <strong>Free XR Startup Hub</strong> &amp; M9 Minor proposal.
+              </p>
+            </div>
+            <div class="stage-col">
+              <div class="stage-kicker">Stage 03 · Embed (Year 2+)</div>
+              <h3>Institutional Pipeline</h3>
+              <p style="font-size:0.84rem;color:var(--ink-secondary);margin:0;">
+                Annual report at M12; embed <strong>Minor in Intelligent XR &amp; Digital Twin Systems</strong>, scored placement certifications, AICTE/Maharashtra grants &amp; Phase-3 upgrades.
+              </p>
+            </div>
+          </div>
+
+          <div class="split-editorial deep-only">
+            <div>
+              <h3 style="font-family:var(--font-display);margin-top:0;">Year-1 KPIs <button class="ev-tag ev-proposal" data-evidence="kpi-targets">Proposal</button></h3>
+              <div class="layered-stack">
+                <div class="stack-tier">
+                  <span class="stack-num">ACCESS</span>
+                  <div><h4>≥10 of 15 schools booked · ≥1,500 user-hours</h4><p>Walk-in hours + bookable teaching/project slots across campus.</p></div>
+                </div>
+                <div class="stack-tier">
+                  <span class="stack-num">ACADEMIC</span>
+                  <div><h4>≥12 XR-integrated courses · ≥60 faculty via 2-day FDP</h4><p>Plus Academic Council submission of Minor in Intelligent XR &amp; Digital Twin Systems.</p></div>
+                </div>
+                <div class="stack-tier">
+                  <span class="stack-num">RESEARCH</span>
+                  <div><h4>≥8 cross-school projects · ≥4 papers/patents</h4><p>Tunnel VR Twin published/demonstrated + cross-school micro-seed grants.</p></div>
+                </div>
+                <div class="stack-tier">
+                  <span class="stack-num">OUTREACH</span>
+                  <div><h4>≥6 industry workshops · ≥2 PoCs · 4 Holobox lectures</h4><p>Plus ≥40 school/college visits and Pune industry showcase.</p></div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 style="font-family:var(--font-display);margin-top:0;">Key Risks &amp; Built-In Mitigations</h3>
+              <div class="layered-stack">
+                <div class="stack-tier">
+                  <span class="stack-num">FINANCE</span>
+                  <div><h4>Holobox GST / USD Import Variance</h4><p>Formal GST quote before PO; ₹4.55L contingency absorbs 18% GST (~₹3.42L) inside ₹90L cap.</p></div>
+                </div>
+                <div class="stack-tier">
+                  <span class="stack-num">ADOPTION</span>
+                  <div><h4>Under-use by Non-Engineering Schools</h4><p>15 School Champions, non-coding Film/Design/Health modules, free walk-in hours &amp; seed grants.</p></div>
+                </div>
+                <div class="stack-tier">
+                  <span class="stack-num">TECH</span>
+                  <div><h4>Meta HMS Maintenance Mode (to Jan 2030) &amp; Hardware Churn</h4><p>OpenXR/Unity/Omniverse device-agnostic content, staggered Phase 2, 10% replacement reserve, optional ManageXR/ArborXR path.</p></div>
+                </div>
+                <div class="stack-tier">
+                  <span class="stack-num">SAFETY</span>
+                  <div><h4>Free-Roam Motion Sickness &amp; Collisions</h4><p>Mandatory 1-hr safety induction gate, 12 mm EVA interlocking safety mats, staffed hours &amp; guardian limits.</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 08: DEAN'S DECISION BOARD & LIVE DISCUSSION -->
+    <section id="decisions" class="dossier-section" style="border-bottom:none;">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-index">08 / Decisions</div>
+          <div class="section-heading-wrap">
+            <h2>Five decisions requested from the Dean &amp; live review board</h2>
+            <p class="section-intro">
+              Use this interactive checklist during review meetings to track approvals, capture discussion notes, or submit feedback directly via GitHub.
+            </p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="decision-board">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+              <h3 style="font-family:var(--font-display);font-size:1.55rem;margin:0;color:var(--crimson);">Dean’s Action &amp; Approval Checklist</h3>
+              <button id="btn-copy-minutes" class="btn-outline" type="button" style="padding:0.45rem 0.85rem;font-size:0.78rem;">Copy Meeting Status Summary</button>
+            </div>
+
+            <label class="decision-item">
+              <input type="checkbox" class="dean-chk" data-label="1. Approve concept & 400 m² scenario" />
+              <div>
+                <strong>1. Approve the university-wide XR CoE concept and recommended 400 m² scenario</strong>
+                <div style="font-size:0.82rem;color:var(--ink-secondary);">Balances all 8 zones at working scale while preserving 31 headsets, 5+1 workstations, ₹4.55L reserve, and AICTE IDEA Lab space eligibility.</div>
+              </div>
+              <span class="ev-tag ev-proposal">Decision</span>
+            </label>
+
+            <label class="decision-item">
+              <input type="checkbox" class="dean-chk" data-label="2. Nominate 400 m² physical location" />
+              <div>
+                <strong>2. Nominate physical campus space (300–500 m², ideally 400 m² ground floor)</strong>
+                <div style="font-size:0.82rem;color:var(--ink-secondary);">Needs reinforced entrance floor (200 kg Holobox), clear delivery corridor, and dedicated ≥10 Mbps wired line.</div>
+              </div>
+              <span class="ev-tag ev-verify">Placeholder</span>
+            </label>
+
+            <label class="decision-item">
+              <input type="checkbox" class="dean-chk" data-label="3. Approve ₹90L capital & route recurring ask to Finance/HR" />
+              <div>
+                <strong>3. Approve ₹90 lakh phased capital ceiling &amp; route recurring/staffing ask to Finance &amp; HR</strong>
+                <div style="font-size:0.82rem;color:var(--ink-secondary);">Phase 1 ₹68.41L (M0–6) + Phase 2 ₹17.04L (M6–15, gated) + ₹4.55L reserve; separate civil fit-out &amp; HR staff costing.</div>
+              </div>
+              <span class="ev-tag ev-proposal">Decision</span>
+            </label>
+
+            <label class="decision-item">
+              <input type="checkbox" class="dean-chk" data-label="4. Constitute Steering Committee & request 15 School Champions" />
+              <div>
+                <strong>4. Constitute the interdisciplinary Steering Committee &amp; request one Faculty Champion per School</strong>
+                <div style="font-size:0.82rem;color:var(--ink-secondary);">Chair (Dean SOET / Pro-VC nominee), Centre Coordinator (Dr. Sanket Salvi), 15 School Champions, Industry MD, Student Rep.</div>
+              </div>
+              <span class="ev-tag ev-verify">Placeholder</span>
+            </label>
+
+            <label class="decision-item">
+              <input type="checkbox" class="dean-chk" data-label="5. Authorize formal Holobox quote & GeM/tender BOM procurement" />
+              <div>
+                <strong>5. Authorize formal GST-inclusive Holobox 86 quote &amp; GeM / tender procurement for Phase-1 BOM</strong>
+                <div style="font-size:0.82rem;color:var(--ink-secondary);">Confirm Holobox GST, installation, warranty &amp; annual licence terms first (6–8 week ex-works lead time).</div>
+              </div>
+              <span class="ev-tag ev-proposal">Action</span>
+            </label>
+
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--rule);">
+              <a class="btn-primary" href="https://github.com/SanketSalviNITK/XRCoE/issues/new?title=Proposal%20Review%20Feedback&amp;body=Section%3A%20%0AFeedback%20%2F%20Suggestion%3A%20" target="_blank" rel="noopener">Submit Review Comment on GitHub ↗</a>
+              <a class="btn-outline" href="https://github.com/SanketSalviNITK/XRCoE/issues/new?title=School%20Champion%20Nomination&amp;body=School%20Name%3A%20%0AFaculty%20Champion%3A%20%0APriority%20XR%20Use%20Cases%3A%20" target="_blank" rel="noopener">Nominate a School Champion ↗</a>
+              <a class="btn-outline" href="docs/EVIDENCE.md" target="_blank" rel="noopener">Open Full Evidence Ledger (.md)</a>
+              <a class="btn-outline" href="XR%20CoE%20Proposal%20%E2%80%93%20MIT-WPU%20(Draft%20for%20Dean).docx" download>Download Draft (.docx)</a>
+            </div>
+          </div>
+
+          <!-- GitHub Discussions Embed Notice (Ready for Giscus) -->
+          <div style="margin-top:1.75rem;padding:1.25rem 1.4rem;background:var(--surface);border:1px solid var(--rule-strong);">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.4rem;">
+              <h3 style="font-family:var(--font-display);margin:0;font-size:1.3rem;">Stakeholder Discussion Thread</h3>
+              <span class="mono" style="font-size:0.72rem;color:var(--ink-muted);">Repo: SanketSalviNITK/XRCoE</span>
+            </div>
+            <p style="font-size:0.84rem;color:var(--ink-secondary);margin:0 0 0.75rem;">
+              Enable <strong>GitHub Discussions</strong> in repository Settings and connect <a href="https://giscus.app" target="_blank" rel="noopener">Giscus</a> to render live inline stakeholder comments directly here — or use the GitHub Discussion/Issue buttons above immediately.
+            </p>
+            <div id="giscus-container"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dossier-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong>MIT-WPU University-wide XR Centre of Excellence — Interactive Proposal Dossier (v2.0)</strong><br />
+          Prepared by Dr. Sanket Salvi, Department of Computer Engineering &amp; Technology · Maintained at
+          <a href="https://github.com/SanketSalviNITK/XRCoE" target="_blank" rel="noopener">github.com/SanketSalviNITK/XRCoE</a>
+        </div>
+        <div class="mono" style="font-size:0.72rem;">
+          All prices are budgeting estimates (2 Dec 2026); final procurement via GeM / institutional tender.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-out Evidence Audit Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="evidence-drawer" class="evidence-drawer" aria-label="Evidence Audit Drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <div class="mono" style="font-size:0.68rem;text-transform:uppercase;color:var(--crimson);font-weight:700;">Evidence &amp; Verification Audit</div>
+        <strong id="drawer-title" style="font-family:var(--font-display);font-size:1.25rem;">Source Verification Log</strong>
+      </div>
+      <button id="drawer-close" class="drawer-close" type="button" aria-label="Close drawer">×</button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

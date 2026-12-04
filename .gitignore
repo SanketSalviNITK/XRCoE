@@ -1,0 +1,16 @@
+# Confidential third-party reference materials — NEVER commit or publish
+*KiXR*
+*kixr*
+*KiksAR*
+*kiksar*
+*KIKSAR*
+
+# OS & Editor temporary files
+~$*
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
+.vscode/
