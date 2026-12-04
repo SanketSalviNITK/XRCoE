@@ -22,10 +22,10 @@
 ### The Proposal
 Establish a single, **university-wide Centre of Excellence in Extended Reality (XR CoE)** that every school of Dr. Vishwanath Karad MIT World Peace University (MIT-WPU) can book and use — Engineering & Technology, Computer Science & Engineering, Construction Engineering & Management, Architecture, Design, Film & Photography, Health Sciences, Science & Environmental Studies, Business & Leadership, Economics & Commerce, Government, Law, Liberal Arts, and Consciousness Studies — instead of siloed, department-owned VR kits.
 
-Positioned at the intersection of **Dayananda Sagar University (DSU), Bangalore’s AI-First & Digital Twin technical depth** and **Helsinki XR Center’s (HXRC) university-wide open commons & industry testbed operating model**, the centre integrates three institutional layers:
-1. **Lab & Infrastructure Layer:** Eight purpose-built spatial zones — (A) immersive free-roam arena, (B) XR & AI development studio, (C) capture & motion-capture studio, (D) haptics & simulation bay, (E) class-size teaching room, (F) public showcase anchored by a life-size **Holobox 86" hologram display**, (G) IT/network storage, and (H) staff/hot-desks.
+Conceived specifically for MIT-WPU’s multidisciplinary campus and Pune’s industrial corridor, the centre integrates three institutional layers:
+1. **Lab & Infrastructure Layer:** Eight purpose-built spatial zones connected by a 1.8 m Central XR Gallery Corridor — (A) immersive free-roam arena, (B) XR & AI development studio, (C) capture & motion-capture studio, (D) haptics & simulation bay, (E) class-size teaching room, (F) public showcase anchored by a life-size **Holobox 86" hologram display**, (G) IT/network storage, and (H) staff/hot-desks.
 2. **Curriculum & Competency Layer:** An interdisciplinary **Minor / Certificate in Intelligent XR & Digital Twin Systems** (powered by a ₹0 software stack including Unity Education Grant, Unreal Engine, Blender, and **NVIDIA Omniverse / OpenUSD**), semesterly Faculty Development Programmes (FDPs), and scored hands-on skill assessments.
-3. **Applied Research & Industry Sandbox Layer:** A shared prototyping sandbox for sponsored Pune-industry Proof-of-Concepts (PoCs), live IoT/ROS/PLC digital twins, and a Helsinki-style **XR Developer & Startup Hub** (founders retain IP).
+3. **Applied Research & Industry Sandbox Layer:** A shared prototyping sandbox for sponsored Pune-industry Proof-of-Concepts (PoCs), live IoT/ROS/PLC digital twins, and an open **MIT-WPU XR Developer & Startup Hub** (founders retain IP).
 
 ### Why Now
 * **Closing India’s Applied-Skills Gap:** India graduates ~1.5 million engineers annually; while ~72% are deemed employable on paper, ~83% struggle to secure roles in their core discipline due to limited hands-on exposure to modern industrial systems (*Forbes India / TeamLease Degree Apprenticeship, Nov 2025*) `[Verified]`.
@@ -93,28 +93,11 @@ Traditional physical laboratories and screen-only CAD labs solve different probl
 
 ---
 
-## 3. Benchmarks: Combining DSU Bangalore’s Technical Depth with Helsinki’s Operating Model
+## 3. Peer Benchmarks: Indian & International University Centres
 
-### 3.1 Primary Anchor Benchmarks
+MIT-WPU’s XR CoE is designed as a unified university-wide platform tailored to our 15 schools and Pune’s automotive, infrastructure, healthcare, film, and defence ecosystems. To validate scope, hardware breadth, and operating governance, the matrix below benchmarks our architecture against established Indian and global university XR facilities (full source URLs in [EVIDENCE.md](EVIDENCE.md)).
 
-#### A. Indian Private-University Technical Benchmark — Dayananda Sagar University (DSU), Bangalore (`AR, VR and XR Centre of Excellence`) `[Verified]`
-* **Source:** `https://dsu.edu.in/centres-of-excellence/ar-vr-and-xr-centre`
-* **Why DSU is directly relevant:** A leading Indian private university running a multi-modality XR CoE integrated into an **"AI-First" & Digital Twin** ecosystem.
-* **Verified Capabilities:**
-  * **Holographic & Large-Format Displays:** Explicitly deploys **Holoboxes**, holographic walls, transparent LEDs, and LED walls for shared visualization and product communication — directly validating MIT-WPU’s Holobox 86 choice in an Indian private-university setting.
-  * **Multi-Modality Hardware:** Meta Quest 3 headsets, AI/smart glasses (Vuzix, Rokid, Ray-Ban Meta), OptiTrack motion capture, Tobii eye tracking, and haptic gloves/suits.
-  * **AI-First Compute & Software Stack:** Connects XR to centralized NVIDIA GPU compute (DSU AI Factory) for multi-headset streaming and runs **Unity, Unreal Engine, NVIDIA Omniverse, Siemens NX, Autodesk, and Adobe** for CAD-to-XR digital twins (e.g., mechanical & robotics automation cells).
-  * **Specialized Curriculum:** Offers a dedicated **Minor in Intelligent XR & Digital Twin Systems using NVIDIA Omniverse** (*Foundations of XR & Intelligent Systems*, *XR App Dev with AI Tools*, *AI-Driven Digital Twin Systems*, *IoT & Edge AI for XR Systems*).
-
-#### B. Global Operating-Model Benchmark — Helsinki XR Center (HXRC), Metropolia UAS, Finland `[Verified]`
-* **Source:** `https://helsinkixrcenter.com/`
-* **Why HXRC makes MIT-WPU even stronger than a single-school engineering lab:**
-  * **Open University-Wide Commons & Showroom:** Opened 2019; grew to 1,900 visitors (2022) and 2,800 visitors (2023) with 18 staff; runs a flagship **Showroom** acting as a multi-device usability testbed (`helsinkixrcenter.com/hxrc-showroom/`).
-  * **Clear Industry Service Ladder:** *Explore* (workshops & showroom) → *Validate* (multi-device testbed) → *Build* (AI/XR PoC → pilot → product), with published transparent pricing (e.g., XR Breakfast 2h €120/person; half-day €240/person min €2,400; full-day €470/person; Gen-AI workshop €590/person).
-  * **Free Developer & Startup Hub:** Dedicated workspace for early-stage XR/AI startups who **retain 100% of their IP** (`helsinkixrcenter.com/hub/`).
-  * **Capital-Light Studio Brokering & Student Assistants:** Brokers existing teaching studios (green-screen, mocap, photography) staffed by a studio technician and trained student assistants.
-
-### 3.2 Side-by-Side Comparison Matrix
+### 3.1 Side-by-Side Peer Comparison Matrix
 
 | Dimension | DSU Bangalore (AR/VR/XR CoE) | Helsinki XR Center (HXRC) | IIT Madras (XTIC) | MIT.nano / UMich Vis Studio | **MIT-WPU XR CoE (Proposed)** |
 | --- | --- | --- | --- | --- | --- |
@@ -125,7 +108,7 @@ Traditional physical laboratories and screen-only CAD labs solve different probl
 | **Access & Governance** | School/CoE Managed | Open Showroom + Brokered Studios + Student Assistants | Open to IIT-M + Consortium | Walk-in (UMich) + Training Gate & Rate Card (MIT.nano) | **Walk-in + Bookable Zones + Training Gate + Steering Committee (14–15 School Champions)** |
 | **Curriculum & Startup Ecosystem** | **Minor in Intelligent XR & Digital Twins** | XR Design Degree + **Free Startup Hub (IP kept)** | Courses + Summit | Faculty Seed Grants | **Minor in Intelligent XR & Digital Twins + Semesterly FDPs + Free Startup Hub** |
 
-### 3.3 Additional Indian & Global Precedents Referenced
+### 3.2 Additional Indian & Global Precedents Referenced
 * **IIT Bombay (IMXD Lab, IDC School of Design):** Design-led VR since 2016, Xsens mocap, hospital VRET collaboration (`imxd.in/about`) `[Verified]`.
 * **IIIT Hyderabad (TatvaXR Lab + Meta × MeitY XR Startup Program):** Incubator XR lab with ₹20 lakh startup grant accelerator (`cie.iiit.ac.in/tatvaxr-lab/`) `[Verified]`.
 * **IIT Delhi (GAMES Lab):** Engineers + designers + social scientists delivering heritage (ASI) and disaster-preparedness (DST) projects (`iitd-gameslab.com/about`) `[Verified]`.
@@ -192,7 +175,7 @@ School names are reconciled against MIT-WPU’s official academic structure (`mi
 * **Exhibitions & Admissions Open Days:** Positioned right at the ground-floor entrance (Zone F) displaying 3D holographic product prototypes, architectural models, heritage artifacts, and interactive avatars.
 * **Cross-Campus & Global Telepresence:** Faculty and international collaborators "beam in" live to Pune without travel.
 * **Student-Produced Hologram Coursework:** Film School, Photography, and Design students film hologram assets against the white backdrop in Zone C (per Holoconnects production guidance) — dramatically lowering recurring external content costs.
-* **Verified Indian University Precedent:** Dayananda Sagar University (DSU), Bangalore deploys Holobox setups inside its AR, VR & XR CoE `[Verified]`.
+* **Verified Campus Precedent:** Holographic Holobox displays are already deployed in Indian private-university XR centres (see Section 3 & [EVIDENCE.md](EVIDENCE.md)) `[Verified]`.
 
 ### 5.3 Flagship Anchor 2 — Tunnel Engineering VR Seed Project
 Already developed by Dr. Sanket Salvi with Prof. Sandeep Potnis, Dr. Balaso Jagdale, and RA Angad Kadam (initiated July 2026):
@@ -205,12 +188,12 @@ Already developed by Dr. Sanket Salvi with Prof. Sandeep Potnis, Dr. Balaso Jagd
 
 | Access Tier | Eligible Users | Operational Model | Fee / Charge |
 | --- | --- | --- | --- |
-| **1. Walk-in Open Hours** | Any MIT-WPU student/faculty (after 1-hr safety induction) | Open access to Dev Studio & Arena, Mon–Fri afternoons *(UMich model)* | **Free** |
-| **2. Bookable Teaching & Project Zones** | Course instructors, capstone & cross-school teams | Online booking for Teaching Room, Arena, Mocap, Sim Bay; zone-specific training gate *(MIT.nano model)* | **Free for teaching**; internal charge-back for funded grants |
-| **3. Assisted Content & PoC Builds** | Schools & research centres needing build support | Centre XR Developer + Student Assistants co-build assets *(HXRC model)* | Internal rate card `[Proposal]` |
-| **4. Equipment Lending** | Trained MIT-WPU users | 1–7 day checkout for Quest headsets, 360° camera, LiDAR iPad *(MIT.nano model)* | Free (refundable deposit for externals) |
-| **5. XR Developer & Startup Hub** | Selected MIT-WPU student ventures & Pune XR startups | Shared dev benches + multi-device testbed access; **founders retain 100% IP** *(HXRC Hub model)* | Free (selection-based) |
-| **6. External Industry & Outreach** | Pune industry, defence/auto/infra firms, schools | Explore (Showroom/Workshops) → Validate (Testbed) → Build (PoC/Mastery training) *(HXRC model)* | Published external price list (§7.4) |
+| **1. Walk-in Open Hours** | Any MIT-WPU student/faculty (after 1-hr safety induction) | Open access to Dev Studio & Arena, Mon–Fri afternoons | **Free** |
+| **2. Bookable Teaching & Project Zones** | Course instructors, capstone & cross-school teams | Online booking for Teaching Room, Arena, Mocap, Sim Bay; zone-specific training gate | **Free for teaching**; internal charge-back for funded grants |
+| **3. Assisted Content & PoC Builds** | Schools & research centres needing build support | Centre XR Developer + Student Assistants co-build assets | Internal rate card `[Proposal]` |
+| **4. Equipment Lending** | Trained MIT-WPU users | 1–7 day checkout for Quest headsets, 360° camera, LiDAR iPad | Free (refundable deposit for externals) |
+| **5. MIT-WPU XR Developer & Startup Hub** | Selected MIT-WPU student ventures & Pune XR startups | Shared dev benches + multi-device testbed access; **founders retain 100% IP** | Free (selection-based) |
+| **6. External Industry & Outreach** | Pune industry, defence/auto/infra firms, schools | Explore (Showroom/Workshops) → Validate (Testbed) → Build (PoC/Mastery training) | Published external price list (§7.4) |
 
 ### 5.5 Governance `[Proposal]`
 * **Interdisciplinary Steering Committee (Meets Quarterly):**
@@ -286,12 +269,12 @@ Already developed by Dr. Sanket Salvi with Prof. Sandeep Potnis, Dr. Balaso Jagd
 | Headset & accessory replacement reserve (straps, face covers, controllers) | ~₹2,12,358 | `[Assumption]` 10% of headset capex |
 | Core Software (Unity Edu, Unreal, Blender, NVIDIA Omniverse, Meta HMS) | ₹0 | `[Verified]` *(Note: Meta HMS free & in maintenance mode until Jan 2030; optional 3rd-party MDM later if needed)* |
 | Unity Pro seats *(optional — only if commercial revenue exceeds edu terms)* | ~₹4,25,250 | Optional (2 seats × USD 2,310/yr conversion) |
-| Technical Officer / Lab Manager (1 FT) + XR Developer / RA (1 FT) + 4 PT Student Assistants + Faculty Coordinator | `[HR to fill]` | Operational staffing (MIT.nano + HXRC model) |
+| Technical Officer / Lab Manager (1 FT) + XR Developer / RA (1 FT) + 4 PT Student Assistants + Faculty Coordinator | `[HR to fill]` | Core operations, bookings, safety & PoC delivery |
 | Dedicated ≥10 Mbps wired internet (Holobox) + Electricity + Consumables | `[IT / Estate to fill]` | Institutional infrastructure |
 | **Baseline Non-Staff Recurring Sub-total** | **~₹9,24,608 / yr** | *Excludes optional Unity Pro & HR/IT/Estate lines* |
 
 ### 7.4 Illustrative External Cost Recovery & Pune Industry Services `[Assumption]`
-Positioned for Pune’s manufacturing, automotive (Pimpri-Chinchwad / Chakan / Talegaon), infrastructure, healthcare, and defence ecosystem using Helsinki XR Center’s three-tier ladder (*Explore → Validate → Build*):
+Positioned for Pune’s manufacturing, automotive (Pimpri-Chinchwad / Chakan / Talegaon), infrastructure, healthcare, and defence ecosystem using a three-tier institutional engagement ladder (*Explore → Validate → Build*):
 
 | External Revenue Stream | Benchmark Reference | Assumed MIT-WPU Price × Volume | Annual (Illustrative) |
 | --- | --- | --- | ---: |
@@ -300,7 +283,7 @@ Positioned for Pune’s manufacturing, automotive (Pimpri-Chinchwad / Chakan / T
 | Holobox Hire / External Hologram Keynotes | Indian market ₹1.25L/day + 10% (Trzy X) | ₹60,000 × 4 days | ₹2,40,000 |
 | Sponsored PoCs (Skill Sim / AR Remote Assist / Process Twin) | HXRC AI/XR PoC services | ₹3,00,000 × 2 projects | ₹6,00,000 |
 | School / College Experience Visits | IITM XTIC Experience Space | ₹5,000 × 40 batches | ₹2,00,000 |
-| **Total Illustrative Annual Cost Recovery** | *Partial offset (like HXRC)* | | **₹19,40,000 / yr** |
+| **Total Illustrative Annual Cost Recovery** | *Partial recurring-cost offset* | | **₹19,40,000 / yr** |
 
 ### 7.5 Parallel External Co-Funding & Grant Leads
 1. **AICTE IDEA Lab (2026–27):** ₹90 lakh project (up to **₹45 lakh** AICTE grant; ≥3,000 sq ft space — met by 400 m² scenario; 24×7 access) `[Verified]`.
@@ -313,15 +296,15 @@ Positioned for Pune’s manufacturing, automotive (Pimpri-Chinchwad / Chakan / T
 
 ## 8. Curriculum, Capacity Building & 3-Stage Rollout
 
-### 8.1 Academic & Talent Ecosystem `[Proposal — DSU + SRMIST + HXRC Models]`
-* **Minor / Certificate in Intelligent XR & Digital Twin Systems (Open to All Schools):** Modeled on DSU Bangalore’s NVIDIA Omniverse-backed minor and SRMIST’s open X-Reality Minor, structured across 4 modules:
+### 8.1 Academic & Talent Ecosystem `[Proposal]`
+* **Minor / Certificate in Intelligent XR & Digital Twin Systems (Open to All Schools):** Structured across 4 interdisciplinary modules so both engineering and non-engineering schools participate seamlessly:
   1. *Foundations of Spatial Computing & XR Design* (accessible to all disciplines)
   2. *AI-Assisted 3D Content & Holographic Production* (Unity/Unreal/Blender/Holobox workflows)
   3. *Digital Twins, Simulation & Live Telemetry* (NVIDIA Omniverse, OpenUSD, IoT/ROS/CAD pipelines)
   4. *Interdisciplinary Industry Capstone* (co-mentored by School Champions & Pune industry partners)
 * **Semesterly 2-Day XR & Digital Twin FDP:** Enables faculty across all 15 schools to co-author course modules without depending solely on CSE.
 * **Course-Integration & Scored Assessment Service:** Co-designs repeatable XR lab sessions with built-in competency scoring.
-* **Paid/Credit Student Assistant Scheme (4 students/semester):** Trains student ambassadors to run walk-in hours, inductions, and studio bookings (HXRC model).
+* **Paid/Credit Student Assistant Scheme (4 students/semester):** Trains student ambassadors to run walk-in hours, inductions, and studio bookings.
 * **Annual MIT-WPU Spatial Computing Hackathon & Showcase:** Showcases cross-school projects and Holobox demos to Pune industry.
 
 ### 8.2 Three-Stage Implementation Roadmap (`Pilot → Scale → Embed`)

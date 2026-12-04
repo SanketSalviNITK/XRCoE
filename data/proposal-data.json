@@ -528,7 +528,7 @@
             "basis": "Verified free (NVIDIA Omniverse + open-source MQTT/ROS 2/OPC-UA)",
             "source": "NVIDIA Omniverse",
             "link": "https://www.nvidia.com/en-us/omniverse/",
-            "notes": "Matches DSU Bangalore Digital Twin stack at INR 0 software cost"
+            "notes": "Free local Digital Twin, OpenUSD & sensor telemetry stack at INR 0 software cost"
           }
         ],
         "totals": {
@@ -1087,7 +1087,7 @@
             "basis": "Verified free (NVIDIA Omniverse + open-source MQTT/ROS 2/OPC-UA)",
             "source": "NVIDIA Omniverse",
             "link": "https://www.nvidia.com/en-us/omniverse/",
-            "notes": "Matches DSU Bangalore Digital Twin stack at INR 0 software cost"
+            "notes": "Free local Digital Twin, OpenUSD & sensor telemetry stack at INR 0 software cost"
           }
         ],
         "totals": {
@@ -1661,7 +1661,7 @@
             "basis": "Verified free (NVIDIA Omniverse + open-source MQTT/ROS 2/OPC-UA)",
             "source": "NVIDIA Omniverse",
             "link": "https://www.nvidia.com/en-us/omniverse/",
-            "notes": "Matches DSU Bangalore Digital Twin stack at INR 0 software cost"
+            "notes": "Free local Digital Twin, OpenUSD & sensor telemetry stack at INR 0 software cost"
           }
         ],
         "totals": {
@@ -1752,7 +1752,7 @@
       "price_inr": 45000,
       "price_label": "~₹45,000 / pair (indicative)",
       "basis": "Indicative estimate — confirm Indian distributor quote",
-      "source": "DSU Bangalore benchmark parity",
+      "source": "Hands-free AI smart glasses category (see Benchmarks)",
       "link": "https://dsu.edu.in/centres-of-excellence/ar-vr-and-xr-centre",
       "notes": "Supports AR remote expert assistance & hands-free AI coaching labs"
     },
@@ -1837,7 +1837,7 @@
         "role": "Student Assistants (Part-time, per semester)",
         "qty": 4,
         "status": "HR to cost",
-        "proposed": "Walk-in hours, studio support (HXRC model)"
+        "proposed": "Walk-in hours, inductions & studio operations"
       }
     ]
   }
