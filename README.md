@@ -14,12 +14,14 @@ Interactive proposal dossier, evidence verification ledger, ₹90 lakh budget sa
 | `assets/css/styles.css` | Architectural editorial design system (`Newsreader` + `Instrument Sans` + `JetBrains Mono`) |
 | `assets/js/app.js` | Scenario switcher (300/400/500 m²), BOM sandbox, Finance stress-test, School Explorer, Cost-Recovery Simulator & Evidence Drawer |
 | `assets/js/walkthrough3d.js` | Interactive Three.js WebGL 3D generated floor plan (Orbit, First-Person Walk, Guided Auto-Tour & Zone Raycasting) |
-| `assets/layouts/` | 2D CAD plans and 3D isometric renders for 300 m², 400 m², and 500 m² scenarios |
+| `MIT-WPU_XR_CoE_Proposal_v2.docx` | Formatted Executive Proposal v2 (Word) with 1.8 m Corridor Plan, Space/MEP Requirements & Separate Furniture/Fit-Out Budget |
+| `MIT-WPU_XR_CoE_Budget_v2.xlsx` | Multi-tab Excel Workbook (Equipment BOMs 300/400/500 m², `Space-Requirements`, `Furniture-Fitout-Budget`, Phasing, Recurring, Revenue & Sources) |
+| `assets/layouts/` | 400 m² 1.8 m Corridor Architectural Plan (`layout-400-corridor-2d.png`) plus v1 2D/3D renders for 300/400/500 m² |
 | `data/proposal-data.json` | Machine-readable BOM, phasing, optional Phase-3 items, recurring costs, and revenue streams synced to the Excel budget |
 | `docs/PROPOSAL.md` | Complete upgraded Master Proposal & Implementation Plan (v2.0) |
 | `docs/EVIDENCE.md` | Full Evidence, Benchmarks & Price-Verification Audit Ledger |
-| `XR CoE Budget – MIT-WPU.xlsx` | Companion Excel budget workbook |
-| `XR CoE Proposal – MIT-WPU (Draft for Dean).docx` | Original Dean draft Word document |
+| `XR CoE Budget – MIT-WPU.xlsx` | Original Draft v1 Excel budget workbook |
+| `XR CoE Proposal – MIT-WPU (Draft for Dean).docx` | Original Draft v1 Word document |
 
 ## Enabling GitHub Pages & Live Stakeholder Discussions
 
