@@ -227,6 +227,21 @@ Already developed by Dr. Sanket Salvi with Prof. Sandeep Potnis, Dr. Balaso Jagd
 
 **Circulation & Non-Disruptive Corridor Architecture `[Proposal]`:** Rather than packing zones wall-to-wall with pass-through foot traffic, ~10–11% of gross floor area (~44 m² in the 400 m² layout) is dedicated to a **1.8 m-wide T-shaped Central XR Gallery Corridor** connecting the Entrance Showcase (Zone F) directly to independent doorways for all eight zones (A–H). This ensures active classes in Zone E, motion-capture shoots in Zone C, and corner access to the Haptics Bay (Zone D) and IT Cage (Zone G) operate without mutual interruption, while maintaining wheelchair accessibility and clear 1.40 m delivery clearance for the Holobox 86.
 
+### 6.1 Summary Space, Civil & MEP Requirements (Recommended 400 m²)
+* **Ceiling Clearances:** ≥3.2 m clear in Zone A (Free-Roam Arena) and Zone C (Capture/Mocap light rig); ≥2.8 m clear in Zones B, D, E, F, and the 1.8 m Gallery Corridor.
+* **Flooring & Structural:** Reinforced ground-floor slab ≥200 kg (stage ≥350 kg) for Holobox 86 in Zone F; 12 mm EVA interlocking safety mats in Zone A; anti-static seamless vinyl / terrazzo finish in Zones B, E, G, H, and the Gallery Corridor.
+* **Electrical & Networking:** Dedicated 3-phase feeder into 2× 3 kVA Online UPS; 2× 15A UPS-backed drops per RTX workstation; dedicated 220 V 15A circuit & **wired ≥10 Mbps symmetrical internet** for Holobox 86; 24–36 Cat6A drops + 5× ceiling Wi-Fi 7 PoE+ APs.
+* **HVAC & Acoustics:** ~16 TR total cooling capacity for 400 m² (sizing for 5+1 RTX GPUs, Holobox 800 W, and 30–40 occupants), <35 dBA low-noise HVAC and full blackout blinds in Zone C, acoustic glass corridor partitions, and PET acoustic panels. *(Full zone-by-zone table in `MIT-WPU_XR_CoE_Budget_v2.xlsx → Space-Requirements`.)*
+
+### 6.2 Separate Furniture, Civil Fit-Out & MEP Budget (Estate Estimate — Outside ₹90 Lakh Capex) `[Assumption]`
+Benchmarked on Pune institutional dry-lab & GeM 2025–26 rates (detailed 18-line BOQ in `MIT-WPU_XR_CoE_Budget_v2.xlsx → Furniture-Fitout-Budget`):
+
+| Estate Budget Tier (Separate from ₹90.0L Equipment Ask) | 300 m² | **400 m² (Rec.)** | 500 m² | When Applicable |
+| --- | ---: | ---: | ---: | --- |
+| **Part A — Modular Furniture & Seating Only** (Dev desks, ergonomic chairs, caster class tables, reception, sim cockpit frame, lending cabinets) | ₹6,77,020 | **₹7,79,000** | ₹8,60,380 | Finished/partitioned AC lab allocated |
+| **Parts A + B — Furniture + Glass 1.8 m Corridor Civil Fit-Out** (toughened glass partitions & 8 doors, flooring, Holobox plinth, acoustics, ceiling/LEDs) | ₹27,21,635 | **₹34,40,910** | ₹41,26,600 | Existing MIT-WPU hall with central HVAC |
+| **Parts A + B + C (+5% Contingency) — Full Bare-Shell Turnkey** (adds Electrical DB, Cat6A rack, 12/16/20 TR VRV HVAC & NBC fire safety) | ₹41,37,089 | **₹52,64,606** | ₹63,48,772 | Unfinished bare-shell space (~₹1,223/sq ft) |
+
 ---
 
 ## 7. Capital Budget (₹90 Lakh), Phasing, Recurring Costs & Sustainability

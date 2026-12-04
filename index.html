@@ -110,8 +110,8 @@
             <div class="masthead-actions">
               <a class="btn-primary" href="#spatial-3d">Launch Interactive 3D Walkthrough ↓</a>
               <a class="btn-outline" href="#decisions">5 Decisions for Dean</a>
-              <a class="btn-outline" href="docs/PROPOSAL.md" target="_blank" rel="noopener">Full Proposal (.md)</a>
-              <a class="btn-outline" href="XR%20CoE%20Budget%20%E2%80%93%20MIT-WPU.xlsx" download>Excel BOM (.xlsx)</a>
+              <a class="btn-outline" href="MIT-WPU_XR_CoE_Proposal_v2.docx" download>Proposal v2 (.docx)</a>
+              <a class="btn-outline" href="MIT-WPU_XR_CoE_Budget_v2.xlsx" download>Budget &amp; Estate v2 (.xlsx)</a>
             </div>
           </div>
 
@@ -683,6 +683,59 @@
               </table>
             </div>
           </div>
+
+          <!-- Separate Estate Budget: Space Requirements, Modular Furniture & Civil Fit-Out -->
+          <div style="margin-top:2.25rem;padding-top:1.75rem;border-top:2px solid var(--ink);">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.85rem;">
+              <div>
+                <h3 style="font-family:var(--font-display);font-size:1.55rem;margin:0 0 0.25rem;">Separate Furniture, Civil Fit-Out &amp; Space/MEP Estimate (Estate Budget)</h3>
+                <p style="font-size:0.86rem;color:var(--ink-secondary);margin:0;">
+                  Funded separately outside the ₹90L Equipment &amp; Software ask. Select your nominated campus hall condition below (<strong id="estate-scenario-label">400 m²</strong>):
+                </p>
+              </div>
+              <span class="ev-tag ev-assumption">Pune / GeM 2025–26 Estimate</span>
+            </div>
+
+            <div class="filter-strip" id="estate-tier-filters">
+              <button class="pill-btn" data-estate-tier="furniture">Option 1: Modular Furniture Only</button>
+              <button class="pill-btn active" data-estate-tier="existing-ac">Option 2: Furniture + Glass Corridor Fit-Out (Existing AC)</button>
+              <button class="pill-btn" data-estate-tier="bare-shell">Option 3: Full Bare-Shell Turnkey (+HVAC &amp; 5%)</button>
+            </div>
+
+            <div class="stat-ribbon" style="margin-bottom:1.25rem;">
+              <div class="stat-cell">
+                <span class="stat-big tabular" id="est-part-a">₹7.79 L</span>
+                <span class="stat-caption">Part A · Modular Furniture &amp; Seating (GeM)</span>
+              </div>
+              <div class="stat-cell">
+                <span class="stat-big tabular" id="est-part-b">₹26.62 L</span>
+                <span class="stat-caption">Part B · Glass 1.8 m Corridor, Flooring, Acoustics &amp; Lighting</span>
+              </div>
+              <div class="stat-cell">
+                <span class="stat-big tabular" id="est-part-c">₹15.73 L</span>
+                <span class="stat-caption">Part C · Bare-Shell Electrical, Cat6A &amp; 16 TR HVAC</span>
+              </div>
+              <div class="stat-cell" style="background:var(--crimson-tint);">
+                <span class="stat-big tabular" id="est-selected-total">₹34.41 L</span>
+                <span class="stat-caption" id="est-selected-desc">Selected Estate Option (Existing Campus HVAC Hall)</span>
+              </div>
+            </div>
+
+            <div class="table-wrap deep-only">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Part</th>
+                    <th>Furniture / Civil / MEP Line Item</th>
+                    <th>Unit Basis</th>
+                    <th style="text-align:right;">Indicative Estimate</th>
+                    <th>Applicability</th>
+                  </tr>
+                </thead>
+                <tbody id="estate-tbody"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -934,7 +987,8 @@
               <a class="btn-primary" href="https://github.com/SanketSalviNITK/XRCoE/issues/new?title=Proposal%20Review%20Feedback&amp;body=Section%3A%20%0AFeedback%20%2F%20Suggestion%3A%20" target="_blank" rel="noopener">Submit Review Comment on GitHub ↗</a>
               <a class="btn-outline" href="https://github.com/SanketSalviNITK/XRCoE/issues/new?title=School%20Champion%20Nomination&amp;body=School%20Name%3A%20%0AFaculty%20Champion%3A%20%0APriority%20XR%20Use%20Cases%3A%20" target="_blank" rel="noopener">Nominate a School Champion ↗</a>
               <a class="btn-outline" href="docs/EVIDENCE.md" target="_blank" rel="noopener">Open Full Evidence Ledger (.md)</a>
-              <a class="btn-outline" href="XR%20CoE%20Proposal%20%E2%80%93%20MIT-WPU%20(Draft%20for%20Dean).docx" download>Download Draft (.docx)</a>
+              <a class="btn-outline" href="MIT-WPU_XR_CoE_Proposal_v2.docx" download>Download Proposal v2 (.docx)</a>
+              <a class="btn-outline" href="MIT-WPU_XR_CoE_Budget_v2.xlsx" download>Download Budget v2 (.xlsx)</a>
             </div>
           </div>
 

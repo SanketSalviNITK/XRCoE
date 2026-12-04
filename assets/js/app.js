@@ -374,10 +374,50 @@ const EVIDENCE_DB = {
   }
 };
 
+const ESTATE_BUDGET = {
+  '300': {
+    a: 677020, b: 2044615, c: 1218450,
+    hvacTr: '12 TR',
+    items: [
+      { part: 'A · Furniture', item: 'XR Dev Workstation Desks (9× 1600×800 mm, raceways)', basis: '₹16,500/desk', amt: 148500, note: 'GeM modular' },
+      { part: 'A · Furniture', item: 'Ergonomic Task Chairs (12×) + Zone E Learner Chairs (16×) & Caster Tables (9×)', basis: 'GeM seating/tables', amt: 236700, note: 'Movable VR layout' },
+      { part: 'A · Furniture', item: 'Zone F Reception + Lounge, Zone D Sim Cockpit Frame, Zone H Staff & Zone G Lending Cabinets (3×)', basis: 'Sets + Signage', amt: 291820, note: 'Includes TV/IFP mounts' },
+      { part: 'B · Civil', item: '10–12 mm Toughened Acoustic Glass Partitions & 8 Doors (1.8 m Gallery Corridor)', basis: '1,150 sq ft @ ₹650', amt: 747500, note: 'Zero pass-through rooms' },
+      { part: 'B · Civil', item: 'Anti-Static Seamless Flooring, Holobox Plinth, Acoustic Wall Panels & Grid Ceiling/LEDs', basis: '3,229 sq ft gross', amt: 1297115, note: 'Excl. Zone A EVA mats' },
+      { part: 'C · MEP/HVAC', item: 'Electrical DB + UPS Circuits, Cat6A + 24U Rack, 12 TR HVAC & Fire Safety', basis: 'Bare-shell only', amt: 1218450, note: 'Waived if central AC hall' }
+    ]
+  },
+  '400': {
+    a: 779000, b: 2661910, c: 1573000,
+    hvacTr: '16 TR',
+    items: [
+      { part: 'A · Furniture', item: 'XR Dev Workstation Desks (8× 1600×800 mm, raceways & CPU mounts)', basis: '₹16,500/desk', amt: 132000, note: 'GeM modular' },
+      { part: 'A · Furniture', item: 'Ergonomic Task Chairs (14×) + Zone E Learner Chairs (20×) & Caster Tables (12×)', basis: 'GeM seating/tables', amt: 293000, note: 'Matches 18 Quest 3S fleet' },
+      { part: 'A · Furniture', item: 'Zone F Reception + Lounge, Zone D Sim Cockpit Frame, Zone H Staff & Zone G Lending Cabinets (4×)', basis: 'Sets + Signage', amt: 354000, note: 'Includes TV/IFP mounts' },
+      { part: 'B · Civil', item: '10–12 mm Toughened Acoustic Glass Partitions & 8 Doors (1.8 m Gallery Corridor)', basis: '1,420 sq ft @ ₹650', amt: 923000, note: 'Zero pass-through rooms' },
+      { part: 'B · Civil', item: 'Anti-Static Seamless Flooring, 200 kg Holobox Plinth, Acoustic Panels & Grid Ceiling/LEDs', basis: '4,306 sq ft gross', amt: 1738910, note: 'Excl. Zone A EVA mats' },
+      { part: 'C · MEP/HVAC', item: 'Electrical DB + UPS Circuits, Cat6A + 24U Rack, 16 TR VRV HVAC & NBC Fire Safety', basis: 'Bare-shell only', amt: 1573000, note: 'Waived if central AC hall' }
+    ]
+  },
+  '500': {
+    a: 860380, b: 3266220, c: 1919850,
+    hvacTr: '20 TR',
+    items: [
+      { part: 'A · Furniture', item: 'XR Dev Workstation Desks (7× 1600×800 mm, raceways)', basis: '₹16,500/desk', amt: 115500, note: 'GeM modular' },
+      { part: 'A · Furniture', item: 'Ergonomic Task Chairs (15×) + Zone E Learner Chairs (24×) & Caster Tables (16×)', basis: 'GeM seating/tables', amt: 348300, note: 'Matches 22 Quest 3S fleet' },
+      { part: 'A · Furniture', item: 'Zone F Reception + Lounge, Zone D Sim Cockpit Frame, Zone H Staff & Zone G Lending Cabinets (5×)', basis: 'Sets + Signage', amt: 396580, note: 'Includes TV/IFP mounts' },
+      { part: 'B · Civil', item: '10–12 mm Toughened Acoustic Glass Partitions & 8 Doors (1.8 m Gallery Corridor)', basis: '1,680 sq ft @ ₹650', amt: 1092000, note: 'Zero pass-through rooms' },
+      { part: 'B · Civil', item: 'Anti-Static Seamless Flooring, Holobox Plinth, Acoustic Wall Panels & Grid Ceiling/LEDs', basis: '5,382 sq ft gross', amt: 2174220, note: 'Excl. Zone A EVA mats' },
+      { part: 'C · MEP/HVAC', item: 'Electrical DB + UPS Circuits, Cat6A + 24U Rack, 20 TR VRV HVAC & Fire Safety', basis: 'Bare-shell only', amt: 1919850, note: 'Waived if central AC hall' }
+    ]
+  }
+};
+
 // Application State
 const state = {
   data: null,
   scenario: '400',
+  estateTier: 'existing-ac',
   selectedZone: 'F',
   bomPhase: 'ALL',
   bomZone: 'ALL',
@@ -582,6 +622,16 @@ function bindGlobalEvents() {
     renderStressTest();
   });
 
+  // Estate Fit-Out Tier Selector
+  document.querySelectorAll('#estate-tier-filters .pill-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#estate-tier-filters .pill-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.estateTier = btn.dataset.estateTier;
+      renderEstateBudget();
+    });
+  });
+
   // Reset Revenue Simulator
   document.getElementById('btn-reset-sim').addEventListener('click', () => {
     state.data.revenue_streams.forEach((s, i) => {
@@ -650,6 +700,47 @@ function updateScenarioUI() {
   selectZone(state.selectedZone);
   renderStressTest();
   renderBOMTable();
+  renderEstateBudget();
+}
+
+function renderEstateBudget() {
+  const est = ESTATE_BUDGET[state.scenario];
+  if (!est) return;
+  document.getElementById('estate-scenario-label').textContent = `${state.scenario} m² Scenario`;
+  document.getElementById('est-part-a').textContent = fmtLakh(est.a);
+  document.getElementById('est-part-b').textContent = fmtLakh(est.b);
+  document.getElementById('est-part-c').textContent = fmtLakh(est.c);
+
+  let selTotal = est.a + est.b;
+  let selDesc = 'Option 2 · Furniture + Glass Corridor Fit-Out (Existing AC Hall)';
+  let activeParts = ['A · Furniture', 'B · Civil'];
+  if (state.estateTier === 'furniture') {
+    selTotal = est.a;
+    selDesc = 'Option 1 · Modular Furniture & Seating Only (Finished AC Lab)';
+    activeParts = ['A · Furniture'];
+  } else if (state.estateTier === 'bare-shell') {
+    selTotal = Math.round((est.a + est.b + est.c) * 1.05);
+    selDesc = `Option 3 · Full Bare-Shell Turnkey (${est.hvacTr} HVAC + 5% Contingency)`;
+    activeParts = ['A · Furniture', 'B · Civil', 'C · MEP/HVAC'];
+  }
+  document.getElementById('est-selected-total').textContent = fmtLakh(selTotal);
+  document.getElementById('est-selected-desc').textContent = selDesc;
+
+  const tbody = document.getElementById('estate-tbody');
+  if (tbody) {
+    tbody.innerHTML = est.items
+      .filter((it) => activeParts.includes(it.part))
+      .map((it) => `
+        <tr>
+          <td class="mono" style="font-size:0.74rem;white-space:nowrap;">${it.part}</td>
+          <td><strong>${it.item}</strong></td>
+          <td class="mono" style="font-size:0.75rem;white-space:nowrap;">${it.basis}</td>
+          <td class="mono tabular" style="text-align:right;font-weight:600;white-space:nowrap;">${fmtINR(it.amt)}</td>
+          <td style="font-size:0.8rem;color:var(--ink-secondary);">${it.note}</td>
+        </tr>
+      `)
+      .join('');
+  }
 }
 
 function selectZone(zoneCode) {
