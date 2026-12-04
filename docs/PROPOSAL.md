@@ -242,6 +242,8 @@ Already developed by Dr. Sanket Salvi with Prof. Sandeep Potnis, Dr. Balaso Jagd
 
 **Holobox Site Requirements `[Verified – Holoconnects]`:** Standard 220 V outlet (800 W), dedicated wired **≥10 Mbps symmetrical internet** for live two-way telepresence, structural floor/stage load **≥200 kg (stage ≥350 kg)**, clear ground-floor doorway/delivery path.
 
+**Circulation & Non-Disruptive Corridor Architecture `[Proposal]`:** Rather than packing zones wall-to-wall with pass-through foot traffic, ~10–11% of gross floor area (~44 m² in the 400 m² layout) is dedicated to a **1.8 m-wide T-shaped Central XR Gallery Corridor** connecting the Entrance Showcase (Zone F) directly to independent doorways for all eight zones (A–H). This ensures active classes in Zone E, motion-capture shoots in Zone C, and corner access to the Haptics Bay (Zone D) and IT Cage (Zone G) operate without mutual interruption, while maintaining wheelchair accessibility and clear 1.40 m delivery clearance for the Holobox 86.
+
 ---
 
 ## 7. Capital Budget (₹90 Lakh), Phasing, Recurring Costs & Sustainability

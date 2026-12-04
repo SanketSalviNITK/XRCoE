@@ -387,9 +387,10 @@
           <div class="section-heading-wrap">
             <h2>Interactive 3D generated floor plan &amp; walkthrough</h2>
             <p class="section-intro">
-              Explore the proposed MIT-WPU XR CoE spatially before committing a single rupee to civil work. Switch between
-              <strong>300 / 400 / 500 m²</strong> in the top bar, orbit freely, click any zone (A–H) to inspect its exact BOM &amp; cost,
-              or enter <strong>First-Person Walkthrough</strong> to step past the Holobox 86 into every studio.
+              Explore the proposed MIT-WPU XR CoE spatially before committing a single rupee to civil work. A dedicated
+              <strong>1.8 m-wide T-shaped Central XR Gallery Corridor</strong> gives independent, non-disruptive doorway access to every zone (A–H) —
+              including corner studios like the Haptics Bay and IT Cage — with zero pass-through foot traffic. Switch between
+              <strong>300 / 400 / 500 m²</strong> in the top bar or enter <strong>First-Person Walk</strong> to stroll down the glass-lined spine.
             </p>
           </div>
         </div>
@@ -400,8 +401,8 @@
               <div class="studio-tabs" role="tablist">
                 <button class="studio-tab active" data-view="3d-orbit">3D Interactive Model</button>
                 <button class="studio-tab" data-view="3d-walk">First-Person Walk</button>
-                <button class="studio-tab" data-view="2d-cad">2D CAD Plan</button>
-                <button class="studio-tab" data-view="iso-render">Original 3D Render</button>
+                <button class="studio-tab" data-view="2d-cad">2D Corridor Plan</button>
+                <button class="studio-tab" data-view="iso-render">Original Draft Plan</button>
               </div>
               <div class="studio-actions">
                 <button id="btn-autotour" class="studio-chip" type="button">▶ Guided Tour</button>
@@ -416,19 +417,22 @@
                 <!-- Live Three.js WebGL Canvas -->
                 <div id="three-canvas-container" aria-label="Interactive 3D XR Centre of Excellence Floor Plan"></div>
 
-                <!-- 2D CAD Blueprint View -->
+                <!-- Interactive 2D Corridor Architectural Blueprint (SVG) -->
                 <div id="view-2d-cad" class="view-2d-panel">
-                  <img id="img-2d-cad" src="assets/layouts/layout-400-2d.png" alt="MIT-WPU XR CoE 2D Floor Plan" />
-                  <p class="mono" style="font-size:0.75rem;color:var(--ink-muted);margin:0;">
-                    Click zone buttons on the right panel to inspect BOM equipment for each zone.
+                  <div id="svg-corridor-plan" style="width:100%;max-width:780px;"></div>
+                  <p class="mono" style="font-size:0.74rem;color:var(--ink-muted);margin:0;">
+                    1.8 m Central XR Gallery Spine · Zero pass-through rooms · Click any zone (A–H) on the plan to inspect its BOM.
                   </p>
                 </div>
 
-                <!-- Original Isometric Render View -->
+                <!-- Original Indicative Renders from Draft -->
                 <div id="view-iso-render" class="view-2d-panel">
-                  <img id="img-iso-render" src="assets/layouts/layout-400-3d.png" alt="MIT-WPU XR CoE 3D Isometric Render" />
-                  <p class="mono" style="font-size:0.75rem;color:var(--ink-muted);margin:0;">
-                    Indicative isometric render from the Dean proposal document.
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0.85rem;width:100%;max-width:820px;">
+                    <img id="img-2d-cad" src="assets/layouts/layout-400-2d.png" alt="Original Draft 2D Zoning Schematic" />
+                    <img id="img-iso-render" src="assets/layouts/layout-400-3d.png" alt="Original Draft 3D Isometric Render" />
+                  </div>
+                  <p class="mono" style="font-size:0.74rem;color:var(--ink-muted);margin:0;">
+                    Original indicative zoning renders from Draft v1 (before adding the dedicated 1.8 m circulation spine).
                   </p>
                 </div>
 
@@ -436,6 +440,7 @@
                 <div class="studio-hud-bottom" id="studio-hud">
                   <div class="tour-stops" role="group" aria-label="Camera Tour Stops">
                     <button class="tour-btn active" data-stop="overview">Overview</button>
+                    <button class="tour-btn" data-stop="corridor">Gallery Spine</button>
                     <button class="tour-btn" data-stop="F">F · Holobox</button>
                     <button class="tour-btn" data-stop="A">A · Arena</button>
                     <button class="tour-btn" data-stop="B">B · Dev Studio</button>

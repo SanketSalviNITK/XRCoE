@@ -636,9 +636,10 @@ function updateScenarioUI() {
   document.getElementById('spec-phasing').textContent = `${(t.phase1 / 100000).toFixed(1)}L / ${(t.phase2 / 100000).toFixed(1)}L`;
   document.getElementById('spec-reserve').textContent = fmtLakh(t.reserve);
 
-  // 2D / Original 3D images
+  // 2D / Original 3D images + Interactive 2D Corridor SVG
   document.getElementById('img-2d-cad').src = sc.layout_2d;
   document.getElementById('img-iso-render').src = sc.layout_3d;
+  renderCorridorPlanSVG();
 
   // Update quick zone areas
   document.querySelectorAll('#zone-quick-grid .zone-mini-btn').forEach((btn) => {
@@ -683,6 +684,81 @@ function selectZone(zoneCode) {
       .join('');
   }
   document.getElementById('ins-site-note').textContent = meta.siteNote;
+  renderCorridorPlanSVG();
+}
+
+function renderCorridorPlanSVG() {
+  const wrap = document.getElementById('svg-corridor-plan');
+  if (!wrap || !state.data) return;
+  const sc = state.data.scenarios[state.scenario];
+  const corrArea = state.scenario === '300' ? 30 : state.scenario === '500' ? 48 : 44;
+  const netAreas = {
+    '300': { A: 72, B: 62, C: 36, D: 27, E: 36, F: 20, G: 9, H: 8 },
+    '400': { A: 90, B: 75, C: 51, D: 42, E: 51, F: 25, G: 12, H: 10 },
+    '500': { A: 112, B: 96, C: 70, D: 54, E: 64, F: 30, G: 16, H: 10 }
+  }[state.scenario];
+
+  // ViewBox 0 0 1000 640 corresponds to 25m x 16m (40px per meter)
+  const rooms = [
+    { code: 'A', x: 10, y: 10, w: 486, h: 276, label: 'A · Free-Roam Arena', door: [280, 286, 76, 6] },
+    { code: 'C', x: 500, y: 10, w: 276, h: 276, label: 'C · Capture / Mocap', door: [604, 286, 60, 6] },
+    { code: 'D', x: 780, y: 10, w: 210, h: 276, label: 'D · Haptics & Sim', door: [845, 286, 60, 6] },
+    { code: 'G', x: 10, y: 360, w: 100, h: 124, label: 'G · IT', door: [38, 354, 46, 6] },
+    { code: 'H', x: 114, y: 360, w: 80, h: 124, label: 'H · Staff', door: [194, 405, 6, 46] },
+    { code: 'F', x: 10, y: 488, w: 256, h: 142, label: 'F · Showcase + HOLOBOX 86', door: [110, 628, 96, 8] },
+    { code: 'E', x: 270, y: 360, w: 290, h: 270, label: 'E · Teaching Room', door: [365, 354, 64, 6] },
+    { code: 'B', x: 564, y: 360, w: 426, h: 270, label: 'B · XR & AI Dev Studio', door: [680, 354, 72, 6] }
+  ];
+
+  const roomEls = rooms.map((r) => {
+    const active = state.selectedZone === r.code;
+    const stroke = active ? '#7C152B' : '#262421';
+    const sw = active ? 4 : 1.5;
+    const col = ZONE_META[r.code].color;
+    return `
+      <g class="svg-zone" data-svg-zone="${r.code}" style="cursor:pointer;">
+        <rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="${col}" fill-opacity="${active ? 0.34 : 0.18}" stroke="${stroke}" stroke-width="${sw}" />
+        <rect x="${r.door[0]}" y="${r.door[1]}" width="${r.door[2]}" height="${r.door[3]}" fill="#D99B26" />
+        <text x="${r.x + r.w / 2}" y="${r.y + r.h / 2 - 4}" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="15" font-weight="700" fill="#161514">${r.label}</text>
+        <text x="${r.x + r.w / 2}" y="${r.y + r.h / 2 + 16}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#4D4944">~${netAreas[r.code]} m² net</text>
+      </g>
+    `;
+  }).join('');
+
+  wrap.innerHTML = `
+    <svg viewBox="0 0 1000 665" style="width:100%;height:auto;background:#FBF9F4;border:1px solid #C8BFB0;">
+      <!-- Outer Perimeter -->
+      <rect x="6" y="6" width="988" height="628" fill="#EFECE4" stroke="#161514" stroke-width="4" />
+
+      <!-- 1.8 m T-Shaped Central XR Gallery Corridor -->
+      <rect x="10" y="290" width="980" height="66" fill="#E6E1D6" />
+      <rect x="198" y="354" width="68" height="136" fill="#E6E1D6" />
+
+      <!-- Crimson + Brass Wayfinding Spine -->
+      <line x1="28" y1="323" x2="972" y2="323" stroke="#7C152B" stroke-width="4" stroke-dasharray="10 6" />
+      <line x1="232" y1="323" x2="232" y2="540" stroke="#7C152B" stroke-width="4" stroke-dasharray="10 6" />
+      <text x="560" y="317" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#7C152B">CENTRAL XR GALLERY CORRIDOR (1.8 m WIDE · ~${corrArea} m²) — DIRECT DOOR TO EVERY ZONE</text>
+
+      <!-- All 8 Zones with Independent Doors (gold bars) -->
+      ${roomEls}
+
+      <!-- Holobox Icon inside Zone F -->
+      <rect x="172" y="540" width="54" height="26" fill="#7C152B" rx="2" />
+      <text x="199" y="557" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#FFFFFF">HOLOBOX</text>
+
+      <!-- Entrance Callout -->
+      <text x="158" y="655" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#7C152B">▲ MAIN ENTRANCE (${sc.dimensions} · ${sc.area_m2} m² GROSS)</text>
+      <text x="825" y="655" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#57534E">■ Gold bars = Independent corridor doors</text>
+    </svg>
+  `;
+
+  wrap.querySelectorAll('[data-svg-zone]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const z = el.dataset.svgZone;
+      selectZone(z);
+      if (state.walkthrough) state.walkthrough.flyTo(z);
+    });
+  });
 }
 
 function renderStressTest() {
